@@ -1,4 +1,4 @@
-# kg
+# kodemill-grep (kg)
 
 A fast grep alternative in Rust, with readable output.
 
@@ -21,7 +21,7 @@ git-ignored files are skipped; `-.`, `-a` and `-I` include them. Exit status is
 Linux, with [Rust](https://rustup.rs) 1.88 or newer:
 
 ```sh
-git clone https://github.com/KodeMillHQ/kodemill-cli-tools.git kg && cd kg
+git clone https://github.com/KodeMillHQ/kg.git && cd kg
 ./install.sh               # in ~/.local/bin
 ./install.sh --system      # in /usr/local/bin, asks for sudo
 ./install.sh --uninstall   # remove; add --system if you used it
