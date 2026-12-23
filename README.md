@@ -29,6 +29,15 @@ git clone https://github.com/KodeMillHQ/kg.git && cd kg
 
 Run it again after `git pull` to upgrade.
 
+Or download a binary for x86_64 or aarch64 from the
+[releases](https://github.com/KodeMillHQ/kg/releases). It needs no Rust, only
+glibc 2.34 or newer (Ubuntu 22.04, Debian 12, RHEL 9). With the GitHub CLI:
+
+```sh
+gh release download -R KodeMillHQ/kg -p "*$(uname -m)-linux.tar.gz"
+tar -xzf kg-*-linux.tar.gz && install -Dm755 kg-*-linux/kg ~/.local/bin/kg
+```
+
 ## Performance
 
 Median time in milliseconds, 11 runs (3 for grep), warm cache, output to a pipe:
@@ -74,6 +83,10 @@ your own code: `cargo build --release && bench/bench.py ~/some/checkout`
 cargo build --release      # target/release/kg
 cargo test --release
 ```
+
+To release, set the version in `kg/Cargo.toml`, run `cargo build` to update
+`Cargo.lock`, commit, and push a matching tag such as `v0.1.0`. GitHub Actions
+tests it, builds the binaries and publishes the release.
 
 ## License
 

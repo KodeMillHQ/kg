@@ -395,7 +395,7 @@ mod tests {
             .collect();
         let mut out = Vec::new();
         let mut last = None;
-        for i in 0..lines.len() {
+        for (i, line) in lines.iter().enumerate() {
             let is_match = hits.contains(&i);
             let near = hits.iter().any(|&h| i + o.before >= h && i <= h + o.after);
             if !near {
@@ -404,7 +404,7 @@ mod tests {
             if o.before + o.after > 0 && last.is_some_and(|l| l + 1 != i) {
                 out.push("--".into());
             }
-            out.push(format!("{}{}{}", i + 1, if is_match { ':' } else { '-' }, lines[i]));
+            out.push(format!("{}{}{}", i + 1, if is_match { ':' } else { '-' }, line));
             last = Some(i);
         }
         out
@@ -423,7 +423,8 @@ mod tests {
             "a very long line without a break that outgrows the buffer foo\nx\ny\nfoo",
             "h\u{e9}llo\nw\u{f6}rld foo\n\n\n\nfoo bar\nz",
         ];
-        let patterns = ["foo", "^", "$", "^$", "", "o+", r"\s", r"[^a]+", "^foo$", r"\bbar\b", "zzz", "a|foo"];
+        let patterns =
+            ["foo", "^", "$", "^$", "", "o+", r"\s", r"[^a]+", "^foo$", r"\bbar\b", "zzz", "a|foo"];
         let mut checked = 0;
         for text in texts {
             for pattern in patterns {

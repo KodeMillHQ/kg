@@ -227,7 +227,11 @@ mod tests {
                 for i in 0..text.len().div_ceil(chunk) {
                     let lines = read_lines(&file, i, chunk, len, zap, &mut buf).unwrap();
                     let ends_line = |b: &u8| *b == b'\n' || (zap && *b == 0);
-                    assert!(joined.is_empty() || lines.is_empty() || joined.last().is_some_and(ends_line));
+                    assert!(
+                        joined.is_empty()
+                            || lines.is_empty()
+                            || joined.last().is_some_and(ends_line)
+                    );
                     joined.extend_from_slice(&buf[lines]);
                 }
                 assert_eq!(joined, text.as_bytes(), "chunk={chunk} zap={zap}");

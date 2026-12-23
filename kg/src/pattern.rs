@@ -22,10 +22,7 @@ pub struct PatternOptions {
 pub fn build(patterns: &[String], opts: &PatternOptions) -> Result<Regex, String> {
     let ignore_case = opts.ignore_case
         || (opts.smart_case && !patterns.iter().any(|p| has_uppercase(p, opts.fixed)));
-    let config = syntax::Config::new()
-        .case_insensitive(ignore_case)
-        .multi_line(true)
-        .utf8(false);
+    let config = syntax::Config::new().case_insensitive(ignore_case).multi_line(true).utf8(false);
 
     let mut branches = Vec::with_capacity(patterns.len());
     for pattern in patterns {

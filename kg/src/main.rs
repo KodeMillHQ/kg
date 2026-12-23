@@ -254,8 +254,14 @@ impl<'a> Worker<'a> {
             (false, false) => Binary::Skip,
         };
         let out = std::mem::take(&mut self.out);
-        let mut printer =
-            Printer::new(&self.args.format, &self.re, self.output, self.stream, name.as_os_str().as_encoded_bytes().to_vec(), out);
+        let mut printer = Printer::new(
+            &self.args.format,
+            &self.re,
+            self.output,
+            self.stream,
+            name.as_os_str().as_encoded_bytes().to_vec(),
+            out,
+        );
         let result = if is_stdin {
             self.searcher.search(io::stdin().lock(), binary, true, &mut printer)
         } else {
@@ -264,7 +270,9 @@ impl<'a> Worker<'a> {
                 if let Some((len, threads)) = split(self.args, &file, explicit) {
                     let (search, fmt) = (&self.args.search, &self.args.format);
                     let name = printer.path();
-                    return parallel::search(&file, len, threads, &self.re, search, fmt, name, binary);
+                    return parallel::search(
+                        &file, len, threads, &self.re, search, fmt, name, binary,
+                    );
                 }
                 // A named pipe may be live, like standard input.
                 let eager = explicit && file.metadata().is_ok_and(|m| !m.is_file());
